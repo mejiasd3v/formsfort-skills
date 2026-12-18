@@ -18,7 +18,7 @@ You can also read [SKILL.md](skills/formsfort-form-setup/SKILL.md) directly. Try
 
 ## Connect over MCP
 
-Choose Streamable HTTP and enter `https://www.formsfort.com/mcp`. No npm token, password or local server is needed.
+Find [FormsFort in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.formsfort.www%2Fformsfort/versions/latest). Choose Streamable HTTP and enter `https://www.formsfort.com/mcp`. No npm token, password or local server is needed.
 
 | Tool | Purpose |
 | --- | --- |
@@ -26,16 +26,29 @@ Choose Streamable HTTP and enter `https://www.formsfort.com/mcp`. No npm token, 
 | `get_form_status` | Look up a public slug. Wait for active before publishing. |
 | `get_form_snippet` | Supply a slug and choose html, astro, react or nextjs and contact, quote or waitlist. No test message is sent. |
 
-## Use the terminal
+For a client that supports local stdio servers, use [@formsfort/mcp](https://www.npmjs.com/package/@formsfort/mcp) with Node.js 22.18 or later.
 
-From this repository with Node 22+, run signup once, with your own email and website hostname. Keep the returned requestId. If DNS verification is required, publish the exact TXT record returned and repeat the same command with `--request-id UUID`. Check the form ID in your email, approve it and save your recovery key in a password manager.
-
-```sh
-node bin/formsfort.mjs signup --email owner@example.org --domain example.org --approve-email
-node bin/formsfort.mjs status ff_PUBLIC_ID
+```json
+{
+  "mcpServers": {
+    "formsfort": {
+      "command": "npx",
+      "args": ["-y", "@formsfort/mcp@0.2.0"]
+    }
+  }
+}
 ```
 
-Use [the HTTP API](https://www.formsfort.com/auth.md) to integrate with another tool. Drafts expire in 24 hours. An owner may have one free workspace. Never paste recovery keys, approval links or payment details into an agent.
+## Use the terminal
+
+With Node.js 22.18 or later, run [@formsfort/cli](https://www.npmjs.com/package/@formsfort/cli) once, with your own email and website hostname. Keep the returned requestId. If DNS verification is required, publish the exact TXT record returned and repeat the same command with `--request-id UUID`. Check the form ID in your email, approve it and save your recovery key in a password manager.
+
+```sh
+npx @formsfort/cli@0.2.0 signup --email owner@example.org --domain example.org --approve-email
+npx @formsfort/cli@0.2.0 status ff_PUBLIC_ID
+```
+
+From a checkout you can substitute `node bin/formsfort.mjs` for `npx @formsfort/cli@0.2.0`. Use [the HTTP API](https://www.formsfort.com/auth.md) to integrate with another tool. Drafts expire in 24 hours. An owner may have one free workspace. Never paste recovery keys, approval links or payment details into an agent.
 
 ## Working examples
 
@@ -49,6 +62,8 @@ Replace `REPLACE_WITH_PUBLIC_SLUG` with the public slug beginning with `ff_`. Th
 | [Astro](examples/astro/contact.astro) | Place in src/pages/contact.astro. |
 
 For a waitlist keep the email field and remove the message. For a quote request change the message label to “Project details” and add a text input named budget. Check the form locally with a mock. Every real submission consumes quota and may send email or trigger a webhook.
+
+For programmatic integration, see the [JavaScript SDK](https://www.npmjs.com/package/@formsfort/sdk) and [React package](https://www.npmjs.com/package/@formsfort/react).
 
 ## Choosing a backend
 
