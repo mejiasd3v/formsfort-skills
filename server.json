@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.formsfort.www/formsfort",
+  "title": "FormsFort",
+  "description": "Set up HTML contact forms, quote requests and waitlists with email approval and a private inbox.",
+  "repository": { "url": "https://github.com/mejiasd3v/formsfort-skills", "source": "github" },
+  "websiteUrl": "https://www.formsfort.com/agents/",
+  "version": "0.2.0",
+  "remotes": [{"type":"streamable-http","url":"https://www.formsfort.com/mcp"}]
+}
